@@ -29,6 +29,10 @@ input,select{background:var(--felt);border:1px solid var(--line);border-radius:1
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
 .row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}.row>.btn{flex:0 0 auto}
 .res{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--felt);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;min-height:60px}
+.cover{width:132px;height:132px;border-radius:14px;margin:4px 0 12px;background:var(--raise);overflow:hidden;box-shadow:0 6px 18px rgb(0 0 0/.4)}.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.gimg{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--raise);flex:none}.gear .gimg{float:right;margin-left:10px}.sg{margin-top:4px}.sg .res{min-height:52px;padding:8px}
+details.man>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute);font-weight:600;margin-top:6px}
+.gear .gimg{width:84px;height:84px;object-fit:contain}.oimg{display:block;width:100%;max-width:220px;height:110px;object-fit:cover;border-radius:10px;margin-top:6px}.oimg2{display:block;width:64px;height:64px;object-fit:cover;border-radius:8px;margin-top:6px}
 .res img,.ph{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--raise);flex:none}
 .res b{display:block;line-height:1.2}.res span{color:var(--mute);font-size:14px}
 .lbl{font-size:14px;color:var(--mute);margin:16px 0 4px;font-weight:600}
@@ -78,17 +82,19 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
 
 <main id="v-rig" hidden>
   <h2>My gear</h2><p class="mute small">Add what you own. Every song picks the best guitar, amp and pedals from this list.</p>
+  <div class="card"><h3>Add gear</h3><p class="mute small">Type any guitar, bass, amp or pedal. Tap a result and it's added with its photo and type filled in.</p>
+    <input id="ug" type="search" placeholder="Try Fender Telecaster, Marshall JCM800, Big Muff" maxlength="60" aria-label="Search for gear to add" autocomplete="off"><div class="sg" id="sg-ug"></div></div>
   <div class="card"><h3>Guitars and basses</h3><div id="gl"></div>
-    <input id="gn" placeholder="Name, like Squier Strat" maxlength="40" aria-label="Instrument name" style="margin-top:10px">
+    <details class="man"><summary>Add manually</summary><input id="gn" placeholder="Search online, like Fender Telecaster" maxlength="60" aria-label="Instrument name" style="margin-top:10px" autocomplete="off"><div class="sg" id="sg-gn"></div>
     <div class="row"><select id="gi" aria-label="Instrument type"><option value="g">Guitar</option><option value="b">Bass</option></select><select id="gp" aria-label="Pickups"></select></div>
-    <div class="row"><button class="btn" id="ga">Add instrument</button></div></div>
+    <div class="row"><button class="btn" id="ga">Add instrument</button></div></details></div>
   <div class="card"><h3>Amps</h3><div id="al"></div>
-    <input id="an" placeholder="Name, like Fender Champion 40" maxlength="40" aria-label="Amp name" style="margin-top:10px">
-    <div class="row"><select id="at" aria-label="Amp sound"><option>Clean</option><option>Crunch</option><option>High gain</option><option>Bass</option></select><button class="btn" id="aa">Add amp</button></div></div>
+    <details class="man"><summary>Add manually</summary><input id="an" placeholder="Search online, like Vox AC30" maxlength="60" aria-label="Amp name" style="margin-top:10px" autocomplete="off"><div class="sg" id="sg-an"></div>
+    <div class="row"><select id="at" aria-label="Amp sound"><option>Clean</option><option>Crunch</option><option>High gain</option><option>Bass</option></select><button class="btn" id="aa">Add amp</button></div></details></div>
   <div class="card"><h3>Pedals <span class="mute small" id="pc"></span></h3><div id="picker"></div>
-    <div class="lbl">Not listed? Add your own</div>
-    <input id="cn" placeholder="Pedal name" maxlength="40" aria-label="Pedal name">
-    <div class="row"><select id="ct" aria-label="Pedal type"></select><button class="btn" id="ca">Add pedal</button></div></div>
+    <details class="man"><summary>Add a pedal manually</summary>
+    <input id="cn" placeholder="Search online, like Boss DS-1" maxlength="60" aria-label="Pedal name" autocomplete="off"><div class="sg" id="sg-cn"></div>
+    <div class="row"><select id="ct" aria-label="Pedal type"></select><button class="btn" id="ca">Add pedal</button></div></details></div>
 </main>
 
 <main id="v-more" hidden>
@@ -99,7 +105,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
     <textarea id="bk" hidden aria-label="Backup text" style="width:100%;height:90px;margin-top:10px;background:var(--felt);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea>
     <div class="row" id="bkr" hidden><button class="btn" id="bkg">Load backup</button></div>
     <div class="row"><button class="btn ghost" id="rs" style="color:var(--bad)">Erase everything</button></div></div>
-  <div class="card"><h3>About the settings</h3><p class="mute small">Settings are starting points built from common gear info, not exact copies. Songs outside the built-in list use a style guess from the genre. Adjust by ear. Song search uses Apple's public iTunes catalog and needs internet.</p></div>
+  <div class="card"><h3>About the settings</h3><p class="mute small">Settings are starting points built from common gear info, not exact copies. Songs outside the built-in list use a style guess from the genre. Adjust by ear. Gear search and photos come from Wikipedia. Song search uses Apple's public iTunes catalog and needs internet.</p></div>
 </main>
 </div>
 <nav aria-label="Main">
@@ -149,6 +155,26 @@ const ORIG={
 "Sweet Child O' Mine":{g:"Slash, Les Paul style",p:{}}};
 const GEN={Rock:[["Overdrive",[5,5,6],"Mild crunch."],["Reverb",[3,5,2],"A little room."]],Metal:[["Overdrive",[2,6,8],"Boost into a high-gain amp."],["Noise gate",[5,4],"Keeps it tight."]],Alternative:[["Distortion",[6,5,6],"Back off for quiet parts."],["Chorus",[3,5,3],"A touch of swirl."]],Blues:[["Overdrive",[4,5,6],"Warm, touch-sensitive."],["Reverb",[4,5,3],"Spring-style sound."]],Pop:[["Compressor",[4,5,5],"Even and polished."],["Chorus",[3,5,3],"Light shimmer."],["Delay",[3,3,2],"Short and quiet."]],Funk:[["Compressor",[7,5,6],"Tight and snappy."],["Wah",[5],"Rock it with the groove."]],Country:[["Compressor",[5,5,6],"Clean and snappy."],["Delay",[3,2,3],"Slap-back."]]};
 const GENB={Rock:[["Compressor",[5,5,5],"Evens out notes."]],Metal:[["Bass preamp/drive",[6,7,5],"Blend clean low end."],["Compressor",[5,5,5],"Keeps it steady."]],Funk:[["Compressor",[7,5,6],"Tight and punchy."],["EQ",[6,4,6],"Low and treble lift."]]};
+const AMPO={"Comfortably Numb (solo)":["Hiwatt DR103","hiwatt"],"Smoke on the Water":["Marshall Super Lead 100","marshall"],"Enter Sandman":["Mesa/Boogie Mark IIC+","mesa"],"Smells Like Teen Spirit":["Mesa/Boogie Studio Preamp","mesa"],"Come As You Are":["Fender Twin Reverb","fender"],"Where the Streets Have No Name":["Vox AC30","vox"],"Purple Haze":["Marshall Super Lead 100","marshall"],"Voodoo Child (Slight Return)":["Marshall Super Lead 100","marshall"],"Seven Nation Army":["Silvertone 1485","generic"],"Sultans of Swing":["Fender Vibrolux Reverb","fender"],"Sweet Child O' Mine":["Modified Marshall JCM800","marshall"],"Creep":["Fender Twin Reverb","fender"],"Another One Bites the Dust":["Acoustic 360","generic"],"Killing in the Name":["Ampeg SVT","ampeg"]};
+const AS={marshall:{b:"#17181a",p:"#d8b24c",t:"#111",kc:"#111",i:"#f1ede3",g:"#1d1a17",gl:"#3a342c"},fender:{b:"#1b1b1c",p:"#b8bcc1",t:"#111",kc:"#0f0f10",i:"#f1ede3",g:"#cfc3a3",gl:"#9c8f6f"},vox:{b:"#4b3a2a",p:"#17181a",t:"#eee",kc:"#e8e0c8",i:"#111",g:"#c4ae78",gl:"#8d7a4a"},mesa:{b:"#18181a",p:"#8e9195",t:"#111",kc:"#d6d8db",i:"#111",g:"#2b2b2d",gl:"#454548"},hiwatt:{b:"#1d1d1f",p:"#e8e8ea",t:"#111",kc:"#1a1a1a",i:"#f1ede3",g:"#202022",gl:"#555"},ampeg:{b:"#1a1b1d",p:"#a9adb3",t:"#111",kc:"#101010",i:"#f1ede3",g:"#2a2b2e",gl:"#58595c"},orange:{b:"#d86a1b",p:"#1d1d1d",t:"#eee",kc:"#e8e0c8",i:"#111",g:"#c9b78d",gl:"#8d7a4a"},generic:{b:"#202326",p:"#4a5057",t:"#eee",kc:"#14161a",i:"#f1ede3",g:"#26292d",gl:"#3c4147"}};
+const PA={Clean:[3,5,5,6,5],Crunch:[6,5,6,6,5],"High gain":[8,6,4,6,5],Bass:[4,6,5,5,5]},AKN=["Gain","Bass","Mid","Treble","Master"];
+const akind=(n,type)=>{n=n.toLowerCase();for(const [k,re] of [["marshall",/marshall|jcm|plexi/],["fender",/fender|twin|deluxe|champion|princeton|bassman|squier/],["vox",/vox|ac\d/],["mesa",/mesa|boogie|rectifier/],["hiwatt",/hiwatt/],["ampeg",/ampeg|svt/],["orange",/orange|rocker|crush/]])if(re.test(n))return k;return {Clean:"fender",Crunch:"marshall","High gain":"mesa",Bass:"ampeg"}[type]||"generic"};
+let AU=0;
+function ampSVG(name,k,type){const a=AS[k]||AS.generic,id="gr"+(++AU),v=PA[type]||PA.Clean,ns="http://www.w3.org/2000/svg",s=document.createElementNS(ns,"svg");
+  s.setAttribute("viewBox","0 0 340 170");s.setAttribute("role","img");s.setAttribute("aria-label",name+" settings: "+AKN.map((n,i)=>n+" "+FR[v[i]]).join(", "));s.style.cssText="width:100%;max-width:420px;display:block;margin:8px auto 0";
+  const mk=(p,t,at,tx)=>{const e=document.createElementNS(ns,t);for(const q in at)e.setAttribute(q,at[q]);if(tx!=null)e.textContent=tx;p.appendChild(e);return e};
+  const pt=mk(mk(s,"defs",{}),"pattern",{id,width:6,height:6,patternUnits:"userSpaceOnUse"});mk(pt,"rect",{width:6,height:6,fill:a.g});mk(pt,"path",{d:k==="vox"?"M0 3L3 0L6 3L3 6Z":"M0 0H6M0 3H6",stroke:a.gl,"stroke-width":.8,fill:"none"});
+  mk(s,"rect",{x:1,y:1,width:338,height:168,rx:10,fill:a.b,stroke:"#000","stroke-opacity":.5});
+  mk(s,"rect",{x:8,y:8,width:324,height:60,rx:4,fill:a.p});
+  mk(s,"text",{x:16,y:24,"font-size":13,"font-style":"italic","font-weight":700,"font-family":"Georgia,serif",fill:a.t},name.slice(0,26));
+  v.forEach((x,i)=>{const cx=44+i*63,cy=44;
+    for(let j=0;j<=10;j++){const r=(-135+j*27)*Math.PI/180;mk(s,"line",{x1:cx+14*Math.sin(r),y1:cy-14*Math.cos(r),x2:cx+17*Math.sin(r),y2:cy-17*Math.cos(r),stroke:a.t,"stroke-opacity":.7,"stroke-width":j%5?.8:1.6})}
+    mk(s,"circle",{cx,cy,r:11,fill:a.kc,stroke:"#000","stroke-opacity":.6});
+    mk(s,"line",{x1:cx,y1:cy-3,x2:cx,y2:cy-10,stroke:a.i,"stroke-width":2.4,"stroke-linecap":"round",transform:"rotate("+(-135+x*27)+" "+cx+" "+cy+")"});
+    mk(s,"text",{x:cx,y:65,"text-anchor":"middle","font-size":8,"font-weight":700,fill:a.t},AKN[i]+" "+FR[x])});
+  mk(s,"rect",{x:8,y:76,width:324,height:86,rx:4,fill:"url(#"+id+")",stroke:k==="marshall"?"#d8b24c":"#000","stroke-opacity":.6});
+  return s}
+const FR=["Off","⅛","¼","⅓","⅜","½","⅝","⅔","¾","⅞","Full"];
 const ORDER=Object.keys(PRESETS),PICK=["Single-coil","Humbucker","P90","P bass","J bass","Active bass"];
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -172,22 +198,79 @@ function rig(){
   $("pc").textContent="("+st.owned.length+" owned)";
   [["gl","guitars","No instruments yet."],["al","amps","No amps yet."]].forEach(([id,k,e])=>{
     const box=$(id);box.textContent="";if(!st[k].length)box.appendChild(el("p","mute small",e));
-    st[k].forEach((x,i)=>{const d=el("div","item"),m=el("div");m.appendChild(el("b",null,x.name));
+    st[k].forEach((x,i)=>{const d=el("div","item"),m=el("div");if(x.img){const im=el("img","gimg");im.src=x.img;im.alt="";d.appendChild(im)}m.appendChild(el("b",null,x.name));
       m.appendChild(el("span","mute small",k==="guitars"?(x.inst==="b"?"Bass":"Guitar")+", "+x.pu:x.type));
       d.appendChild(m);d.appendChild(delBtn(()=>{st[k].splice(i,1);save();rig()},x.name));box.appendChild(d)})});
   $("ig").setAttribute("aria-pressed",st.inst==="g");$("ib").setAttribute("aria-pressed",st.inst==="b");
 }
-$("ga").onclick=()=>{const n=$("gn").value.trim();if(!n)return toast("Type a name first");st.guitars.push({name:n,inst:$("gi").value,pu:$("gp").value});$("gn").value="";save();rig();toast("Added")};
-$("aa").onclick=()=>{const n=$("an").value.trim();if(!n)return toast("Type a name first");st.amps.push({name:n,type:$("at").value});$("an").value="";save();rig();toast("Added")};
-$("ca").onclick=()=>{const n=$("cn").value.trim();if(!n)return toast("Type a name first");if(!typeOf(n))st.custom.push({name:n,type:$("ct").value});if(!st.owned.includes(n))st.owned.push(n);$("cn").value="";save();rig();toast("Added")};
+const pend={};
+$("ga").onclick=()=>{const n=$("gn").value.trim();if(!n)return toast("Type a name first");st.guitars.push({name:n,inst:$("gi").value,pu:$("gp").value,img:pend.gn||null});pend.gn=null;$("gn").value="";save();rig();toast("Added")};
+$("aa").onclick=()=>{const n=$("an").value.trim();if(!n)return toast("Type a name first");st.amps.push({name:n,type:$("at").value,img:pend.an||null});pend.an=null;$("an").value="";save();rig();toast("Added")};
+$("ca").onclick=()=>{const n=$("cn").value.trim();if(!n)return toast("Type a name first");if(!typeOf(n))st.custom.push({name:n,type:$("ct").value,img:pend.cn||null});if(!st.owned.includes(n))st.owned.push(n);pend.cn=null;$("cn").value="";save();rig();toast("Added")};
+const PG=[["Overdrive",/overdrive|screamer|\bsd-1\b|\bocd\b|klon/i],["Distortion",/distortion|\bds-1\b|\brat\b|metal zone|\bmt-2\b/i],["Fuzz",/fuzz|muff/i],["Compressor",/compress|dyna comp|\bcs-3\b/i],["Delay",/delay|echo|timeline/i],["Reverb",/reverb|holy grail|hall of fame/i],["Chorus",/chorus|\bce-2\b|small clone/i],["Phaser",/phase/i],["Flanger",/flanger/i],["Tremolo",/tremolo|vibrato/i],["Wah",/\bwah/i],["Octave",/octave|\bpog\b|whammy|octavia/i],["EQ",/equali[sz]er|\bge-7\b/i],["Noise gate",/noise gate|\bns-2\b/i],["Bass preamp/drive",/preamp|di box|bass driver|darkglass/i]];
+const guessPed=n=>{const m=PG.find(([,r])=>r.test(n));return m&&m[0]};
+const guessAmp=n=>/bass|ampeg|svt/i.test(n)?"Bass":/jcm|rectifier|5150|6505|\bmark\b|jvm|\bdsl\b|triple|slo/i.test(n)?"High gain":/marshall|plexi|ac\s?30|orange|crunch|super lead/i.test(n)?"Crunch":"Clean";
+const guessPu=(n,i)=>i==="b"?(/jazz|\bj\b/i.test(n)?"J bass":/stingray|music man|active/i.test(n)?"Active bass":"P bass"):/p-?90/i.test(n)?"P90":/les paul|\bsg\b|explorer|flying v|\bes-|prs|\brg\b|jackson|schecter|epiphone|humbucker/i.test(n)?"Humbucker":"Single-coil";
+function srch(id,suf,fn){let tm,sq=0;const inp=$(id),box=$("sg-"+id);
+  inp.addEventListener("input",()=>{pend[id]=null;clearTimeout(tm);const q=inp.value.trim(),my=++sq;box.textContent="";if(q.length<3)return;
+    box.appendChild(el("p","mute small","Searching online..."));
+    tm=setTimeout(()=>fetch("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=6&prop=pageimages%7Cdescription&piprop=thumbnail&pithumbsize=240&format=json&origin=*&gsrsearch="+encodeURIComponent(q+" "+suf())).then(r=>r.json()).then(j=>{
+      if(my!==sq)return;box.textContent="";const ps=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index);
+      if(!ps.length){box.appendChild(el("p","mute small","Nothing found. You can still type the name and add it."));return}
+      ps.forEach(p=>{const b=el("button","res"),th=p.thumbnail&&p.thumbnail.source;let i;if(th){i=el("img");i.src=th;i.alt=""}else i=el("div","ph");b.appendChild(i);
+        const d=el("div");d.appendChild(el("b",null,p.title));d.appendChild(el("span",null,p.description||""));b.appendChild(d);
+        b.onclick=()=>{inp.value=p.title;pend[id]=th||null;box.textContent="";fn(p.title)};box.appendChild(b)})
+    }).catch(()=>{if(my!==sq)return;box.textContent="";box.appendChild(el("p","mute small","Can't search online right now. You can still type the name and add it."))}),350)})}
+const kind=(n,d)=>{const x=n+" "+d;
+  if(/pedal|effects? unit|stompbox|effects processor/i.test(x)){const g=guessPed(x);return g?{k:"p",t:g}:{}}
+  if(/amplifier|\bamp\b|combo|speaker cabinet/i.test(x))return{k:"a"};
+  if(/\bbass\b/i.test(x))return{k:"b"};
+  if(/guitar|stratocaster|telecaster|les paul|jazzmaster|mustang|explorer|flying v/i.test(x))return{k:"g"};return{}};
+function addGear(k,t,title,img){
+  if(k==="g"||k==="b")st.guitars.push({name:title,inst:k,pu:guessPu(title,k),img});
+  else if(k==="a")st.amps.push({name:title,type:guessAmp(title),img});
+  else{if(!typeOf(title))st.custom.push({name:title,type:t,img});if(!st.owned.includes(title))st.owned.push(title)}
+  save();rig();toast("Added "+title)}
+(()=>{let tm,sq=0;const inp=$("ug"),box=$("sg-ug");
+  inp.addEventListener("input",()=>{clearTimeout(tm);const q=inp.value.trim(),my=++sq;box.textContent="";if(q.length<3)return;box.appendChild(el("p","mute small","Searching online..."));
+    tm=setTimeout(()=>fetch("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=8&prop=pageimages%7Cdescription&piprop=thumbnail&pithumbsize=240&format=json&origin=*&gsrsearch="+encodeURIComponent(q+" guitar")).then(r=>r.json()).then(j=>{
+      if(my!==sq)return;box.textContent="";const ps=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index);
+      if(!ps.length){box.appendChild(el("p","mute small","Nothing found. Try the brand and model, or use Add manually below."));return}
+      ps.forEach(p=>{const th=p.thumbnail&&p.thumbnail.source,b=el("button","res");let i;if(th){i=el("img");i.src=th;i.alt=""}else i=el("div","ph");b.appendChild(i);
+        const d=el("div");d.appendChild(el("b",null,p.title));d.appendChild(el("span",null,p.description||""));b.appendChild(d);
+        b.onclick=()=>{const c=kind(p.title,p.description||"");
+          if(c.k){addGear(c.k,c.t,p.title,th||null);inp.value="";box.textContent=""}
+          else{box.textContent="";box.appendChild(el("p",null,"What is "+p.title+"?"));const ch=el("div","chips");
+            [["Guitar","g"],["Bass","b"],["Amp","a"]].map(([l,k])=>[l,k,null]).concat(ORDER.map(t=>[t+" pedal","p",t])).forEach(([l,k,t])=>{const c2=el("button","chip",l);c2.onclick=()=>{addGear(k,t,p.title,th||null);inp.value="";box.textContent=""};ch.appendChild(c2)});box.appendChild(ch)}};
+        box.appendChild(b)})
+    }).catch(()=>{if(my!==sq)return;box.textContent="";box.appendChild(el("p","mute small","Can't search online right now. Use Add manually below."))}),350)})})();
+srch("gn",()=>$("gi").value==="b"?"bass guitar":"guitar",n=>{$("gp").value=guessPu(n,$("gi").value)});
+srch("an",()=>"amplifier",n=>{$("at").value=guessAmp(n)});
+srch("cn",()=>"effects pedal",n=>{const g=guessPed(n);if(g)$("ct").value=g});
 $("gi").onchange=()=>{$("gp").value=$("gi").value==="b"?"P bass":"Single-coil"};
 // ---- songs
 let tmr,seq=0;
+function cph(s){const d=el("div","ph",(s[0].match(/[A-Za-z0-9]/)||["?"])[0].toUpperCase());d.style.cssText="background:linear-gradient(135deg,hsl("+hue(s[0])+" 45% 42%),hsl("+hue(s[1])+" 45% 22%));display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff";return d}
+const AC=(()=>{try{return JSON.parse(localStorage.getItem("pc_art")||"{}")}catch(e){return{}}})();
+function getArt(s,cb){const k=norm(s[0]+s[1]);if(AC[k]){cb(AC[k]);return}
+  fetch("https://itunes.apple.com/search?media=music&entity=song&limit=1&term="+encodeURIComponent(s[0].replace(/\(.*?\)/g,"")+" "+s[1])).then(r=>r.json()).then(j=>{const r=(j.results||[])[0];
+    if(r&&r.artworkUrl100){const u=r.artworkUrl100.replace(/^http:/,"https:");AC[k]=u;try{localStorage.setItem("pc_art",JSON.stringify(AC))}catch(e){}cb(u)}else mb(s,k,cb)}).catch(()=>mb(s,k,cb))}
+function mb(s,k,cb){let done=0;
+  fetch("https://musicbrainz.org/ws/2/recording/?fmt=json&limit=4&query="+encodeURIComponent('recording:"'+s[0].replace(/\(.*?\)/g,"").trim()+'" AND artist:"'+s[1]+'"')).then(r=>r.json()).then(j=>{
+    const ids=[];(j.recordings||[]).forEach(r=>(r.releases||[]).slice(0,3).forEach(x=>ids.push(x.id)));
+    ids.slice(0,8).forEach(id=>{const u="https://coverartarchive.org/release/"+id+"/front-250",im=new Image();im.onload=()=>{if(done++)return;AC[k]=u;try{localStorage.setItem("pc_art",JSON.stringify(AC))}catch(e){}cb(u)};im.src=u})}).catch(()=>{})}
+const AW=(()=>{try{return JSON.parse(localStorage.getItem("pc_wimg")||"{}")}catch(e){return{}}})();
+function wimg(q,cb){if(AW[q])return cb(AW[q]);
+  fetch("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=3&prop=pageimages&piprop=thumbnail&pithumbsize=300&format=json&origin=*&gsrsearch="+encodeURIComponent(q)).then(r=>r.json()).then(j=>{
+    const p=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).find(p=>p.thumbnail);
+    if(p){AW[q]=p.thumbnail.source;try{localStorage.setItem("pc_wimg",JSON.stringify(AW))}catch(e){}cb(AW[q])}}).catch(()=>{})}
+const oimg=(par,q,c)=>wimg(q,u=>{const im=el("img",c||"oimg");im.src=u;im.alt="";par.appendChild(im)});
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,"");
-function row(s,art){const b=el("button","res");let i;if(art){i=el("img");i.src=art;i.alt="";i.loading="lazy"}else i=el("div","ph");b.appendChild(i);const d=el("div");d.appendChild(el("b",null,s[0]));d.appendChild(el("span",null,s[1]+(s[7]?", "+s[7]:"")));b.appendChild(d);b.onclick=()=>show(s);return b}
+function row(s,art){const b=el("button","res");let i;if(art){i=el("img");i.src=art;i.alt="";i.loading="lazy"}else{i=cph(s);getArt(s,u=>{const m=el("img");m.src=u;m.alt="";i.replaceWith(m)})}b.appendChild(i);const d=el("div");d.appendChild(el("b",null,s[0]));d.appendChild(el("span",null,s[1]+(s[7]?", "+s[7]:"")));b.appendChild(d);b.onclick=()=>show(s);return b}
 function list(){
   const q=$("q").value.trim(),box=$("list");box.textContent="";
   const m=S.filter(s=>s[2]===st.inst&&(s[0]+" "+s[1]).toLowerCase().includes(q.toLowerCase()));
+  if(!st.guitars.length&&!st.amps.length&&!st.owned.length&&!q){const h=el("div","card");h.appendChild(el("h3",null,"Start with your gear"));h.appendChild(el("p","mute small","Add your guitars, amps and pedals and every song will be set up with what you own."));const hb=el("button","btn","Add my gear");hb.onclick=()=>tab(1);h.appendChild(hb);box.appendChild(h)}
   if(!q)box.appendChild(el("div","lbl","Built-in songs with detailed settings"));
   m.forEach(s=>box.appendChild(row(s)));
   if(q.length<2)return;
@@ -214,17 +297,17 @@ const AP={Clean:["Clean","Crunch"],Crunch:["Crunch","High gain","Clean"],"High g
 const hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;return h};
 function knob(name,v){
   const ns="http://www.w3.org/2000/svg",s=document.createElementNS(ns,"svg");
-  s.setAttribute("viewBox","0 0 64 64");s.setAttribute("width","54");s.setAttribute("height","54");s.setAttribute("role","img");s.setAttribute("aria-label",name+" "+v+" of 10");
+  s.setAttribute("viewBox","0 0 64 64");s.setAttribute("width","54");s.setAttribute("height","54");s.setAttribute("role","img");s.setAttribute("aria-label",name+" turned to "+FR[v]);
   const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e)};
   for(let i=0;i<=10;i++){const a=(-135+i*27)*Math.PI/180;mk("line",{x1:32+27*Math.sin(a),y1:32-27*Math.cos(a),x2:32+30*Math.sin(a),y2:32-30*Math.cos(a),stroke:"currentColor","stroke-opacity":.7,"stroke-width":i%5?1:2})}
   mk("circle",{cx:32,cy:32,r:21,fill:"#15181a",stroke:"#fff","stroke-opacity":.25});
   mk("line",{x1:32,y1:26,x2:32,y2:13,stroke:"#f1ede3","stroke-width":3.5,"stroke-linecap":"round",transform:"rotate("+(-135+v*27)+" 32 32)"});
-  const w=el("div","knob");w.appendChild(s);w.appendChild(el("b",null,name+" "+v));return w}
+  const w=el("div","knob");w.appendChild(s);w.appendChild(el("b",null,name+" "+FR[v]));return w}
 function show(s){
   const o=$("out"),owned=st.owned.length>0,nd=need(s),og=ORIG[s[0]]||{p:{}};
   o.textContent="";$("find").hidden=true;
   const bk=el("button","back","Back to songs");bk.onclick=()=>{o.textContent="";$("find").hidden=false;window.scrollTo(0,0)};
-  o.appendChild(bk);o.appendChild(el("h2",null,s[0]));o.appendChild(el("p","mute",s[1]));
+  o.appendChild(bk);const cv=el("div","cover");const cp=cph(s);cp.style.width=cp.style.height="100%";cp.style.fontSize="48px";cv.appendChild(cp);o.appendChild(cv);getArt(s,u=>{const m=el("img");m.src=u.replace("100x100bb","400x400bb");m.alt="Cover art for "+s[0];cv.textContent="";cv.appendChild(m)});o.appendChild(el("h2",null,s[0]));o.appendChild(el("p","mute",s[1]));
   const fv=st.favs.find(f=>f.t===s[0]&&f.a===s[1]);
   const sv=el("button","btn ghost",fv?"Saved":"Save song");sv.onclick=()=>{if(fv)st.favs=st.favs.filter(f=>f!==fv);else st.favs.push({t:s[0],a:s[1],i:s[2],s:s[6]?null:1,r:s[6]?null:0});save();show(s)};
   if(S.includes(s)||s[6]===null){sv.onclick=()=>{const k=st.favs.findIndex(f=>f.t===s[0]&&f.a===s[1]);if(k>=0)st.favs.splice(k,1);else st.favs.push({t:s[0],a:s[1],i:s[2],g:s[7]||""});save();show(s)}}
@@ -234,15 +317,22 @@ function show(s){
   const gs=st.guitars.filter(g=>g.inst===s[2]);
   let g=gs.find(x=>nd.pu&&x.pu===nd.pu)||gs[0];
   const gd=el("div","gear"+(g&&(!nd.pu||g.pu===nd.pu)?"":" warn"));
+  if(g&&g.img){const im=el("img","gimg");im.src=g.img;im.alt="";gd.appendChild(im)}
   gd.appendChild(el("b",null,g?g.name:"No "+(s[2]==="b"?"bass":"guitar")+" added yet"));
   gd.appendChild(el("span","mute small",g?(nd.pu&&g.pu!==nd.pu?"Closest you own ("+g.pu+"). The record used "+nd.pu.toLowerCase()+"s. "+s[4]:s[4]):"Add one in My gear. "+s[4]));
-  if(og.g)gd.appendChild(el("span","small","Original: "+og.g));
+  if(og.g){const ogp=el("span","small","Original: "+og.g);gd.appendChild(ogp);oimg(ogp,og.g.split(",").pop().trim()+" guitar")}
   card.appendChild(gd);
   const am=(AP[nd.amp]||[]).map(t=>st.amps.find(a=>a.type===t)).find(Boolean)||(s[2]==="b"?st.amps.find(a=>a.type==="Bass"):null)||st.amps[0];
   const ad=el("div","gear"+(am&&am.type===nd.amp?"":" warn"));
+  if(am&&am.img){const im=el("img","gimg");im.src=am.img;im.alt="";ad.appendChild(im)}
   ad.appendChild(el("b",null,am?am.name:"No amp added yet"));
-  ad.appendChild(el("span","mute small","Set it to a "+nd.amp.toLowerCase()+" sound"+(am&&am.type!==nd.amp?" (yours is "+am.type.toLowerCase()+", so get as close as you can)":"")+". Tone knobs at noon to start."));
-  card.appendChild(ad);o.appendChild(card);
+  ad.appendChild(el("span","mute small","Set it to a "+nd.amp.toLowerCase()+" sound"+(am&&am.type!==nd.amp?" (yours is "+am.type.toLowerCase()+", so get as close as you can)":"")+". Start the tone knobs about halfway (½)."));
+  card.appendChild(ad);
+  const ao=AMPO[s[0]];
+  if(ao){card.appendChild(el("div","lbl","Amp on the record (as commonly reported)"));card.appendChild(el("b",null,ao[0]));oimg(card,ao[0]+" amplifier");card.appendChild(ampSVG(ao[0],ao[1],nd.amp))}
+  if(am){card.appendChild(el("div","lbl","Your amp, set for this song"));card.appendChild(ampSVG(am.name,akind(am.name,am.type),nd.amp))}
+  if(ao||am)card.appendChild(el("p","mute small","Knob positions are a starting point for the sound, not the artist's exact dials. Amps with different knobs: match the tone by ear."));
+  o.appendChild(card);
   // missing
   const miss=[];
   const chain=s[5].map(([type,v,note])=>{let n=owned?pick(type):null,sub=null;
@@ -256,11 +346,11 @@ function show(s){
     const skip=owned&&!c.n,p=el("div","pedal"+(skip?" miss":c.sub?" sub":""));p.style.setProperty("--h",hue(c.type));
     p.appendChild(el("div","led"));p.appendChild(el("h3",null,c.n||c.type));
     p.appendChild(el("div","tag",skip?"You don't own a "+c.type.toLowerCase()+" pedal. Skip it.":c.sub?"Stand-in for "+c.type.toLowerCase()+" using your "+c.sub.toLowerCase()+" pedal":c.type));
-    if(og.p[c.type])p.appendChild(el("div","orig","On the record: "+og.p[c.type]));
+    if(og.p[c.type]){const od=el("div","orig","On the record: "+og.p[c.type]);p.appendChild(od);oimg(od,og.p[c.type]+" pedal","oimg2")}
     if(!skip){const k=el("div","knobs");(KN[c.sub||c.type]||[]).forEach((nm,i)=>{if(c.v[i]!=null)k.appendChild(knob(nm,c.v[i]))});p.appendChild(k)}
     p.appendChild(el("p","small",c.note));bd.appendChild(p)});
   bd.appendChild(el("div","cable"));bd.appendChild(el("div","io","Amp"));o.appendChild(bd);
-  o.appendChild(el("p","mute small","Dials run 0 to 10, with 5 at noon."));
+  o.appendChild(el("p","mute small","Fractions show how far to turn each dial: Off is all the way down, ½ is halfway, Full is all the way up."));
   o.scrollIntoView({behavior:"smooth"});
 }
 function favs(){const b=$("favs");b.textContent="";
