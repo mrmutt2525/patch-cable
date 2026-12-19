@@ -33,6 +33,10 @@ input,select{background:var(--felt);border:1px solid var(--line);border-radius:1
 .gimg{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--raise);flex:none}.gear .gimg{float:right;margin-left:10px}.sg{margin-top:4px}.sg .res{min-height:52px;padding:8px}
 details.man>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute);font-weight:600;margin-top:6px}
 .gear .gimg{width:84px;height:84px;object-fit:contain}.oimg{display:block;width:100%;max-width:220px;height:110px;object-fit:cover;border-radius:10px;margin-top:6px}.oimg2{display:block;width:64px;height:64px;object-fit:cover;border-radius:8px;margin-top:6px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 10px;-webkit-overflow-scrolling:touch}
+.oc{flex:0 0 156px;scroll-snap-align:start;background:var(--felt);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.oc .im{height:132px;background:var(--raise);display:grid;place-items:center;font:800 40px "Arial Black",sans-serif;color:#fff}.oc .im img{width:100%;height:100%;object-fit:cover}
+.oc .tx{padding:8px 10px 10px}.oc b{display:block;font-size:14px;line-height:1.25}.oc span{font-size:13px;color:var(--mute)}
 .res img,.ph{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--raise);flex:none}
 .res b{display:block;line-height:1.2}.res span{color:var(--mute);font-size:14px}
 .lbl{font-size:14px;color:var(--mute);margin:16px 0 4px;font-weight:600}
@@ -81,7 +85,10 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
 </main>
 
 <main id="v-rig" hidden>
-  <h2>My gear</h2><p class="mute small">Add what you own. Every song picks the best guitar, amp and pedals from this list.</p>
+  <h2>My gear</h2>
+  <div class="seg" role="group" aria-label="Gear view" style="margin:10px 0"><button id="rv1" aria-pressed="true">Owned gear</button><button id="rv2" aria-pressed="false">Add gear</button></div>
+  <div id="rg-own"><div class="chips" id="of"></div><div class="chips" id="osub"></div><div class="rail" id="orail"></div><p class="mute small" id="ocount"></p></div>
+  <div id="rg-add" hidden><p class="mute small">Add what you own. Every song picks the best guitar, amp and pedals from this list.</p>
   <div class="card"><h3>Guitars and basses</h3><div id="gl"></div><div class="lbl">Find a guitar</div><input id="qg" type="search" placeholder="Search guitars, like Fender Telecaster" maxlength="60" aria-label="Find a guitar" autocomplete="off"><div class="sg" id="sg-qg"></div><div class="lbl">Find a bass</div><input id="qb" type="search" placeholder="Search basses, like Fender Jazz Bass" maxlength="60" aria-label="Find a bass" autocomplete="off"><div class="sg" id="sg-qb"></div>
     <details class="man"><summary>Add manually</summary><input id="gn" placeholder="Search online, like Fender Telecaster" maxlength="60" aria-label="Instrument name" style="margin-top:10px" autocomplete="off"><div class="sg" id="sg-gn"></div>
     <div class="row"><select id="gi" aria-label="Instrument type"><option value="g">Guitar</option><option value="b">Bass</option></select><select id="gp" aria-label="Pickups"></select></div>
@@ -92,7 +99,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
   <div class="card"><h3>Pedals <span class="mute small" id="pc"></span></h3><div class="lbl">Find a pedal</div><input id="qp" type="search" placeholder="Search pedals, like Boss DS-1" maxlength="60" aria-label="Find a pedal" autocomplete="off"><div class="sg" id="sg-qp"></div><div id="picker"></div>
     <details class="man"><summary>Add a pedal manually</summary>
     <input id="cn" placeholder="Search online, like Boss DS-1" maxlength="60" aria-label="Pedal name" autocomplete="off"><div class="sg" id="sg-cn"></div>
-    <div class="row"><select id="ct" aria-label="Pedal type"></select><button class="btn" id="ca">Add pedal</button></div></details></div>
+    <div class="row"><select id="ct" aria-label="Pedal type"></select><button class="btn" id="ca">Add pedal</button></div></details></div></div>
 </main>
 
 <main id="v-more" hidden>
@@ -199,7 +206,7 @@ function rig(){
     st[k].forEach((x,i)=>{const d=el("div","item"),m=el("div");if(x.img){const im=el("img","gimg");im.src=x.img;im.alt="";d.appendChild(im)}m.appendChild(el("b",null,x.name));
       extra(k,x,m);
       d.appendChild(m);d.appendChild(delBtn(()=>{st[k].splice(i,1);save();rig()},x.name));box.appendChild(d)})});
-  $("ig").setAttribute("aria-pressed",st.inst==="g");$("ib").setAttribute("aria-pressed",st.inst==="b");
+  $("ig").setAttribute("aria-pressed",st.inst==="g");$("ib").setAttribute("aria-pressed",st.inst==="b");own();
 }
 const pend={};
 $("ga").onclick=()=>{const n=$("gn").value.trim();if(!n)return toast("Type a name first");st.guitars.push({name:n,inst:$("gi").value,pu:$("gp").value,img:pend.gn||null});pend.gn=null;$("gn").value="";save();rig();toast("Added")};
@@ -219,6 +226,27 @@ function srch(id,suf,fn){let tm,sq=0;const inp=$(id),box=$("sg-"+id);
         const d=el("div");d.appendChild(el("b",null,p.title));d.appendChild(el("span",null,p.description||""));b.appendChild(d);
         b.onclick=()=>{inp.value=p.title;pend[id]=th||null;box.textContent="";fn(p.title)};box.appendChild(b)})
     }).catch(()=>{if(my!==sq)return;box.textContent="";box.appendChild(el("p","mute small","Can't search online right now. You can still type the name and add it."))}),350)})}
+let ofil={cat:"all",sub:null};
+const OC=[["all","All"],["g","Guitars"],["b","Basses"],["a","Amps"],["p","Pedals"]];
+function own(){
+  const items=[].concat(st.guitars.map(x=>({cat:x.inst==="b"?"b":"g",name:x.name,img:x.img,sub:x.pu,label:x.pu+" pickups"})),
+    st.amps.map(x=>({cat:"a",name:x.name,img:x.img,sub:x.type,label:x.type+" amp"})),
+    st.owned.map(n=>{const c=st.custom.find(c=>c.name===n),tp=typeOf(n);return{cat:"p",name:n,img:c&&c.img,sub:tp,label:(tp||"Pedal")+" pedal"}}));
+  const f=$("of"),sb=$("osub"),rl=$("orail");f.textContent="";sb.textContent="";rl.textContent="";
+  OC.forEach(([k,l])=>{const n=k==="all"?items.length:items.filter(i=>i.cat===k).length;const c=el("button","chip",l+" ("+n+")");c.setAttribute("aria-pressed",ofil.cat===k);c.onclick=()=>{ofil={cat:k,sub:null};own()};f.appendChild(c)});
+  if(ofil.cat!=="all"){const subs=[...new Set(items.filter(i=>i.cat===ofil.cat&&i.sub).map(i=>i.sub))];
+    if(subs.length>1){const a=el("button","chip","Any");a.setAttribute("aria-pressed",!ofil.sub);a.onclick=()=>{ofil.sub=null;own()};sb.appendChild(a);
+      subs.forEach(s=>{const n=items.filter(i=>i.cat===ofil.cat&&i.sub===s).length,c=el("button","chip",s+" ("+n+")");c.setAttribute("aria-pressed",ofil.sub===s);c.onclick=()=>{ofil.sub=s;own()};sb.appendChild(c)})}}
+  const sh=items.filter(i=>(ofil.cat==="all"||i.cat===ofil.cat)&&(!ofil.sub||i.sub===ofil.sub));
+  $("ocount").textContent=sh.length?sh.length+" item"+(sh.length>1?"s":"")+". Swipe sideways to see them all.":"";
+  if(!sh.length){const e=el("div","card");e.style.flex="1";e.appendChild(el("p","mute",items.length?"Nothing matches that filter.":"No gear yet. Add your guitars, amps and pedals to see them here."));
+    if(!items.length){const b=el("button","btn","Add gear");b.onclick=()=>view(2);e.appendChild(b)}rl.appendChild(e);return}
+  sh.forEach(i=>{const c=el("div","oc"),im=el("div","im");im.style.background="linear-gradient(135deg,hsl("+hue(i.cat+i.name)+" 40% 38%),hsl("+hue(i.name)+" 40% 22%))";
+    const put=u=>{im.textContent="";const g=el("img");g.src=u;g.alt=i.name;g.loading="lazy";im.appendChild(g)};
+    if(i.img)put(i.img);else{im.textContent=(i.name.match(/[A-Za-z0-9]/)||["?"])[0].toUpperCase();wimg(i.name+" "+SUF[i.cat],put)}
+    c.appendChild(im);const tx=el("div","tx");tx.appendChild(el("b",null,i.name));tx.appendChild(el("span",null,i.label));c.appendChild(tx);rl.appendChild(c)})}
+function view(n){$("rg-own").hidden=n!==1;$("rg-add").hidden=n!==2;$("rv1").setAttribute("aria-pressed",n===1);$("rv2").setAttribute("aria-pressed",n===2)}
+$("rv1").onclick=()=>view(1);$("rv2").onclick=()=>view(2);
 const PU={"Single-coil":"Bright, clear and snappy with a little twang. Can hum when you use lots of gain.",Humbucker:"Thick, warm and loud, and it cancels hum. Great for heavy tones.",P90:"In between the two: gritty and full, with some bite.","P bass":"Deep, round and punchy low end.","J bass":"Brighter and growlier, with more mids and snap.","Active bass":"Loud, tight and hi-fi, with built-in tone controls."};
 const AD={Clean:"Stays clean even when loud, so pedals sound their best.",Crunch:"Breaks up into a warm grit when you push it.","High gain":"Heavy distortion is built in.",Bass:"Built for low notes and big speakers."};
 function pickIcon(pu){const ns="http://www.w3.org/2000/svg",s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","0 0 64 26");s.setAttribute("width","64");s.setAttribute("height","26");s.setAttribute("aria-hidden","true");
